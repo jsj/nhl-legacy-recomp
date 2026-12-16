@@ -74,6 +74,18 @@ The Windows build runs on Linux through **Steam + Proton 11.0**. Community-teste
 guides for playing an existing install and assembling one from a release zip + ISO
 are in **[docs/linux.md](docs/linux.md)**.
 
+## Missing or malformed menu letters
+
+If menu labels render with missing or malformed letters, try launching with full
+Vulkan GPU readback. Copy [Launch with full GPU readback.cmd](release/Launch%20with%20full%20GPU%20readback.cmd)
+into the installed game directory beside the native executable, then run it.
+
+The launcher sets full readback and disables the default byte limit for that
+session. This made the main menu readable in a test on an AMD Radeon 890M.
+The [reported font issue](https://github.com/puckhead73/nhl-legacy-recomp/issues/16)
+can vary between launches, so this is a workaround. Synchronous readback may
+reduce performance. Use the normal executable to restore the default behavior.
+
 ## For developers
 
 Building the port from source, the recompilation pipeline, the release process, and
